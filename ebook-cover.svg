@@ -1,0 +1,38 @@
+<svg width="420" height="560" viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="coverBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16213E"/>
+      <stop offset="100%" stop-color="#0D1B2A"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8A33D" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#E8A33D" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cover background -->
+  <rect width="420" height="560" rx="10" fill="url(#coverBg)"/>
+
+  <!-- Soft top glow, like a reading lamp -->
+  <ellipse cx="210" cy="60" rx="230" ry="140" fill="url(#glow)"/>
+
+  <!-- Spine line -->
+  <rect x="0" y="0" width="14" height="560" fill="#0A1220"/>
+
+  <!-- Decorative code brackets -->
+  <text x="60" y="230" font-family="Georgia, 'Times New Roman', serif" font-size="120" fill="#E8A33D" opacity="0.85">&lt;</text>
+  <text x="300" y="230" font-family="Georgia, 'Times New Roman', serif" font-size="120" fill="#E8A33D" opacity="0.85">/&gt;</text>
+
+  <!-- Title -->
+  <text x="210" y="330" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#F5F0E6" font-weight="bold">Python</text>
+  <text x="210" y="378" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#F5F0E6">Zero to Hero</text>
+
+  <!-- Divider -->
+  <rect x="150" y="405" width="120" height="2" fill="#E8A33D"/>
+
+  <!-- Subtitle -->
+  <text x="210" y="440" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#B8C4D9" letter-spacing="2">A BEGINNER'S GUIDE</text>
+
+  <!-- Author line -->
+  <text x="210" y="520" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#8A97AC">by Grameenphone Learning</text>
+</svg>

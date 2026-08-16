@@ -1,0 +1,537 @@
+/* =================================================================
+   PyBooks — Python Zero to Hero Landing Page
+   style.css
+
+   This file is organised in the same order as the sections appear in
+   index.html, so scroll down alongside the HTML file if you get lost.
+
+   Design idea: a "reading lamp at night" theme — a dark navy hero
+   with a warm amber glow (like a bedside lamp), then calm cream/white
+   sections for the actual reading content, since long blocks of text
+   are easier to read on a light background than on a dark one.
+   ================================================================= */
+
+/* -----------------------------------------------------------------
+   0. RESET & ROOT VARIABLES
+   CSS variables (--name) let us define a color once and reuse it
+   everywhere, so changing the theme later only means editing here.
+   ----------------------------------------------------------------- */
+:root {
+  --navy-dark:   #0D1B2A;  /* deepest background, hero */
+  --navy:        #16213E;  /* header / hero gradient partner */
+  --cream:       #F5F0E6;  /* light section background, "page" color */
+  --white:       #FFFFFF;
+  --ink:         #1B2333;  /* main body text color */
+  --muted:       #5C6478;  /* secondary/lighter text */
+  --amber:       #E8A33D;  /* primary accent, the "lamp glow" color */
+  --amber-dark:  #C9812A;  /* hover state for accent */
+  --border-soft: #E3DCC9;  /* subtle borders on cream sections */
+}
+
+/* A simple reset so every browser starts from the same baseline */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* padding/border are included in element width */
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* body font */
+  color: var(--ink);            /* required property: color */
+  background-color: var(--cream); /* required property: background-color */
+  line-height: 1.6;
+  font-size: 16px; /* required property: font-size (base size) */
+}
+
+/* Headings use a serif font to feel more "book-like" than the body text */
+h1, h2, h3, h4 {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--navy-dark);
+}
+
+/* A reusable centered content wrapper so every section lines up */
+.container {
+  width: 90%;              /* required property: width */
+  max-width: 1100px;
+  margin: 0 auto;           /* required property: margin (centers the box) */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* -----------------------------------------------------------------
+   BUTTONS (shared by header, hero, pricing, form)
+   ----------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;             /* required property: padding */
+  border-radius: 999px;           /* required property: border-radius (pill shape) */
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;             /* required property: text-align */
+  border: 2px solid transparent;  /* required property: border */
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--amber);
+  color: var(--navy-dark);
+}
+
+/* Bonus challenge: hover effect on the Buy Now button */
+.btn-primary:hover {
+  background-color: var(--amber-dark);
+  transform: translateY(-2px); /* small lift on hover */
+}
+
+/* =================================================================
+   1. HEADER
+   ================================================================= */
+.site-header {
+  background-color: var(--navy-dark);
+  padding: 18px 0;
+}
+
+.header-inner {
+  display: flex;              /* Flexbox usage #1 */
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--white);
+}
+
+.brand-dot {
+  color: var(--amber); /* the "." after PyBooks is highlighted */
+}
+
+.main-nav ul {
+  display: flex;       /* Flexbox usage #2: lays nav items in a row */
+  gap: 28px;
+}
+
+.main-nav a {
+  color: var(--cream);
+  font-size: 15px;
+}
+
+.main-nav a:hover {
+  color: var(--amber);
+}
+
+.header-btn {
+  padding: 10px 22px; /* slightly smaller than the main hero button */
+  font-size: 14px;
+}
+
+/* =================================================================
+   2. HERO SECTION
+   ================================================================= */
+.hero {
+  background-color: var(--navy);
+  background-image: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+  padding: 70px 0;
+}
+
+.hero-inner {
+  display: flex;              /* Flexbox usage #3: text + image side by side */
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  flex-wrap: wrap; /* wraps to a single column on small screens */
+}
+
+.hero-text {
+  flex: 1 1 460px; /* grow/shrink, but prefer ~460px */
+}
+
+.eyebrow {
+  color: var(--amber);
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.hero-text h1 {
+  color: var(--white);
+  font-size: 42px;
+  margin-bottom: 16px;
+}
+
+.hero-description {
+  color: var(--cream);
+  font-size: 17px;
+  margin-bottom: 20px;
+  max-width: 480px;
+}
+
+.price {
+  color: var(--amber);
+  font-size: 20px;
+  margin-bottom: 24px;
+}
+
+.price span {
+  font-weight: bold;
+  font-size: 26px;
+}
+
+.hero-image {
+  flex: 1 1 320px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 320px;    /* required property: width (via max-width cap) */
+  height: auto;         /* required property: height */
+  border-radius: 12px;  /* rounded corners on the cover image */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* =================================================================
+   3. ABOUT THE E-BOOK
+   ================================================================= */
+.about {
+  padding: 70px 0;
+  background-color: var(--cream);
+}
+
+.about h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.book-title {
+  color: var(--amber-dark);
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.about p {
+  margin-bottom: 16px;
+  max-width: 720px;
+  color: var(--ink);
+}
+
+.about h4 {
+  margin-top: 24px;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.learn-list li {
+  padding: 8px 0 8px 24px;               /* padding on each list row */
+  border-bottom: 1px solid var(--border-soft); /* border between items */
+  position: relative;
+}
+
+/* A small custom bullet drawn with ::before instead of the default marker */
+.learn-list li::before {
+  content: "✓";
+  color: var(--amber-dark);
+  position: absolute;
+  left: 0;
+}
+
+/* =================================================================
+   4. FEATURES SECTION
+   ================================================================= */
+.features {
+  padding: 70px 0;
+  background-color: var(--white);
+  text-align: center; /* centers the section heading */
+}
+
+.features h2 {
+  margin-bottom: 40px;
+  font-size: 30px;
+}
+
+/* This is the Flexbox section explicitly requested by the assignment */
+.features-grid {
+  display: flex;
+  flex-wrap: wrap;   /* cards drop to the next line on narrow screens */
+  gap: 24px;
+  justify-content: center;
+}
+
+.feature-card {
+  background-color: var(--cream);
+  border: 1px solid var(--border-soft); /* required property: border */
+  border-radius: 14px;                  /* required property: border-radius */
+  padding: 32px 24px;                   /* required property: padding */
+  width: 280px;                         /* required property: width */
+  text-align: center;
+}
+
+.feature-icon {
+  font-size: 36px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.feature-card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =================================================================
+   5. PRICING SECTION
+   ================================================================= */
+.pricing {
+  padding: 70px 0;
+  background-color: var(--navy-dark);
+  text-align: center;
+}
+
+.pricing h2 {
+  color: var(--white);
+  margin-bottom: 32px;
+  font-size: 30px;
+}
+
+.pricing-card {
+  background-color: var(--cream);
+  max-width: 360px;
+  margin: 0 auto;             /* centers the card in the page */
+  padding: 40px 30px;
+  border-radius: 18px;
+  border: 2px solid var(--amber);
+}
+
+.pricing-card h3 {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.original-price {
+  color: var(--muted);
+  text-decoration: line-through;
+  font-size: 18px;
+}
+
+.discounted-price {
+  color: var(--amber-dark);
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* =================================================================
+   6. ORDER FORM
+   ================================================================= */
+.order-form {
+  padding: 70px 0;
+  background-color: var(--white);
+}
+
+.order-form h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.form-subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.checkout-form {
+  max-width: 480px;
+  margin: 0 auto;
+  background-color: var(--cream);
+  padding: 32px;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+}
+
+.form-group {
+  margin-bottom: 18px; /* space between each form field */
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--navy-dark);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;                       /* required property: width */
+  height: 44px;                      /* required property: height */
+  padding: 0 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background-color: var(--white);
+  font-size: 15px;
+  font-family: inherit; /* inputs otherwise default to a different font */
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--amber);
+}
+
+.checkout-form .btn {
+  width: 100%; /* full-width submit button */
+}
+
+/* =================================================================
+   BONUS: REVIEWS
+   ================================================================= */
+.reviews {
+  padding: 70px 0;
+  background-color: var(--cream);
+  text-align: center;
+}
+
+.reviews h2 {
+  margin-bottom: 32px;
+  font-size: 30px;
+}
+
+.reviews-grid {
+  display: flex;      /* Flexbox again, for the review cards row */
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.review-card {
+  background-color: var(--white);
+  border-radius: 12px;
+  padding: 24px;
+  width: 280px;
+  text-align: left;
+  border: 1px solid var(--border-soft);
+}
+
+.review-card p {
+  color: var(--ink);
+  font-size: 14px;
+  margin-bottom: 12px;
+  font-style: italic;
+}
+
+.review-card cite {
+  color: var(--amber-dark);
+  font-size: 13px;
+  font-weight: bold;
+  font-style: normal;
+}
+
+/* =================================================================
+   BONUS: FAQ
+   ================================================================= */
+.faq {
+  padding: 70px 0;
+  background-color: var(--white);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.faq h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 30px;
+}
+
+.faq-item {
+  background-color: var(--cream);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--navy-dark);
+}
+
+.faq-item p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =================================================================
+   7. FOOTER
+   ================================================================= */
+.site-footer {
+  background-color: var(--navy-dark);
+  color: var(--cream);
+  padding: 32px 0;
+  text-align: center;
+}
+
+.footer-inner p {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.social-links {
+  display: flex;         /* Flexbox again, for the social links row */
+  justify-content: center;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.social-links a {
+  color: var(--amber);
+  font-size: 14px;
+}
+
+.social-links a:hover {
+  color: var(--amber-dark);
+}
+
+/* =================================================================
+   RESPONSIVE / BONUS CHALLENGE: mobile-friendly page
+   Everything above already uses flex-wrap so cards stack naturally,
+   this media query fine-tunes spacing and font sizes for small screens.
+   ================================================================= */
+@media (max-width: 600px) {
+  .hero-text h1 {
+    font-size: 30px;
+  }
+
+  .main-nav ul {
+    gap: 16px;
+  }
+
+  .header-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .feature-card,
+  .review-card {
+    width: 100%; /* single column layout on phones */
+  }
+}

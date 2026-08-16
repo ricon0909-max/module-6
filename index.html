@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- This makes the page look correct and readable on phones and tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PyBooks | Python Zero to Hero E-book</title>
+
+  <!-- We keep CSS in its own file, as required by the assignment rules -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       1. HEADER
+       A <header> is a semantic tag: it tells the browser (and screen
+       readers) "this is introductory / branding content for the page".
+       ============================================================ -->
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <!-- Brand / website name -->
+      <div class="brand">PyBooks<span class="brand-dot">.</span></div>
+
+      <!-- <nav> is semantic: it marks a block of navigation links -->
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- This Buy Now button just jumps down to the pricing section -->
+      <a href="#pricing" class="btn btn-primary header-btn">Buy Now</a>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       2. HERO SECTION
+       The "hero" is the big, eye-catching area right under the header.
+       Its job is to instantly tell the visitor what this page is about.
+       ============================================================ -->
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+
+      <!-- Left column: text content -->
+      <div class="hero-text">
+        <p class="eyebrow">E-BOOK · PDF DOWNLOAD</p>
+        <h1>Learn Python from Zero to Hero</h1>
+        <p class="hero-description">
+          A beginner-friendly guide to learning Python programming —
+          written in plain English, packed with real examples, and
+          designed for people who have never written a line of code before.
+        </p>
+        <p class="price">Price: <span>৳499</span></p>
+        <a href="#pricing" class="btn btn-primary">Buy Now</a>
+      </div>
+
+      <!-- Right column: e-book cover image -->
+      <div class="hero-image">
+        <!-- alt text describes the image for screen readers / if it fails to load -->
+        <img src="images/ebook-cover.svg" alt="Cover of the Python Zero to Hero e-book">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. ABOUT THE E-BOOK
+       <section> groups a themed chunk of content, here: the book's
+       description and what the reader will learn.
+       ============================================================ -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2>About the E-book</h2>
+      <h3 class="book-title">Python Zero to Hero</h3>
+
+      <p>
+        Python Zero to Hero was written for absolute beginners who want a
+        clear, no-nonsense path into programming. Instead of overwhelming
+        you with theory, every chapter starts from a real problem and
+        builds up the Python concepts you need to solve it.
+      </p>
+      <p>
+        By the end of the book, you will have written more than 20 small
+        programs on your own, and you will be comfortable reading Python
+        code written by other people — a skill many courses skip entirely.
+      </p>
+      <p>
+        The book is delivered as a downloadable PDF, so you can read it on
+        your laptop, tablet, or phone, and revisit any chapter whenever
+        you need a refresher.
+      </p>
+
+      <h4>What You Will Learn:</h4>
+      <!-- <ul> = unordered list, required by the assignment -->
+      <ul class="learn-list">
+        <li>Python Basics</li>
+        <li>Variables and Data Types</li>
+        <li>Conditions and Loops</li>
+        <li>Functions</li>
+        <li>Object-Oriented Programming</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4. FEATURES SECTION
+       This section uses Flexbox (see style.css .features-grid) to lay
+       the three feature cards out in a row that wraps on small screens.
+       ============================================================ -->
+  <section class="features">
+    <div class="container">
+      <h2>Why This E-book?</h2>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon" aria-hidden="true">📚</span>
+          <h3>Beginner Friendly</h3>
+          <p>Easy explanations with no confusing jargon.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon" aria-hidden="true">💻</span>
+          <h3>Practical Examples</h3>
+          <p>Real coding examples you can type and run yourself.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon" aria-hidden="true">📱</span>
+          <h3>Digital PDF</h3>
+          <p>Read on any device — phone, tablet, or laptop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5. PRICING SECTION
+       ============================================================ -->
+  <section id="pricing" class="pricing">
+    <div class="container">
+      <h2>Get Your Copy</h2>
+
+      <div class="pricing-card">
+        <h3>Python Zero to Hero</h3>
+        <p class="original-price">৳799</p>
+        <p class="discounted-price">৳499</p>
+        <a href="#order-form" class="btn btn-primary">Buy Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6. SIMPLE ORDER FORM
+       Forms let the user send information. We are not using JavaScript,
+       so this form does not actually submit anywhere — it only shows the
+       required HTML structure (input, select, button, label).
+       ============================================================ -->
+  <section id="order-form" class="order-form">
+    <div class="container">
+      <h2>Order Form</h2>
+      <p class="form-subtitle">Fill in your details and we will email you the PDF.</p>
+
+      <form class="checkout-form">
+
+        <!-- Every input is paired with a <label> for accessibility.
+             "for" on the label matches the "id" on the input. -->
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="01XXXXXXXXX" required>
+        </div>
+
+        <div class="form-group">
+          <label for="quantity">Quantity</label>
+          <select id="quantity" name="quantity">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Buy Now</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BONUS: CUSTOMER REVIEWS
+       ============================================================ -->
+  <section class="reviews">
+    <div class="container">
+      <h2>What Readers Say</h2>
+
+      <div class="reviews-grid">
+        <blockquote class="review-card">
+          <p>"The clearest Python book I have read. The examples actually make sense."</p>
+          <cite>— Tanvir A.</cite>
+        </blockquote>
+
+        <blockquote class="review-card">
+          <p>"I went from zero coding experience to writing my own scripts in two weeks."</p>
+          <cite>— Nusrat J.</cite>
+        </blockquote>
+
+        <blockquote class="review-card">
+          <p>"Short chapters, real examples, no fluff. Exactly what a beginner needs."</p>
+          <cite>— Rafiul H.</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BONUS: FAQ SECTION
+       <details> and <summary> create a native, no-JavaScript-needed
+       collapsible panel — the browser handles the open/close behaviour.
+       ============================================================ -->
+  <section class="faq">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+
+      <details class="faq-item">
+        <summary>What format is the e-book in?</summary>
+        <p>The e-book is delivered as a downloadable PDF file, readable on any device.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Do I need any prior coding experience?</summary>
+        <p>No. The book is written for absolute beginners and starts from the very basics.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How will I receive my copy after payment?</summary>
+        <p>After you submit the order form, the PDF download link is sent to your email address.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is there a refund policy?</summary>
+        <p>Yes, we offer a 7-day money-back guarantee if you are not satisfied.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       7. FOOTER
+       ============================================================ -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 PyBooks. All rights reserved.</p>
+      <p>Email: <a href="mailto:hello@pybooks.example">hello@pybooks.example</a></p>
+
+      <!-- Social links: plain text symbols instead of icon libraries,
+           since the assignment does not allow extra frameworks -->
+      <div class="social-links">
+        <a href="#" aria-label="Facebook">Facebook</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
